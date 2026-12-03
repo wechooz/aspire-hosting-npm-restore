@@ -15,7 +15,13 @@ dotnet add package WeChooz.Aspire.Hosting.NpmRestore
 ```
 ## Example usage
 
-To add the `npm restore` resource, call the `AddNpmRestore` method on a `IResourceBuilder<ProjectResource>` instance (after calling `AddProject`):
+To add the `npm restore` resource, call the `AddNpmRestore` method on a `IResourceBuilder<DotnetProjectResource>` instance (after calling `AddDotnetProject`):
+
+```csharp
+builder.AddDotnetProject("webapplication", "../WebApplication/WebApplication.csproj")
+       .AddNpmRestore();
+```
+or if you still use deprecated `AddProject` method:
 
 ```csharp
 builder.AddProject<Projects.WebApplication>("webapplication")
@@ -26,7 +32,7 @@ You can configure some options by passing a delegate to the `AddNpmRestore` meth
 
 
 ```csharp
-builder.AddProject<Projects.WebApplication>("webapplication")
+builder.AddDotnetProject("webapplication", "../WebApplication/WebApplication.csproj")
        .AddNpmRestore(options => {...});
 ```
 

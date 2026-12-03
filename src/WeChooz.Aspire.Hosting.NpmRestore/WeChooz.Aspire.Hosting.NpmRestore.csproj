@@ -28,6 +28,7 @@
 
     <ItemGroup>
         <PackageReference Include="Aspire.Hosting" />
+        <PackageReference Include="Aspire.Hosting.Dotnet" />
     </ItemGroup>
 
 </Project>
