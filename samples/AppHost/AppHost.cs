@@ -1,6 +1,6 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-builder.AddProject<Projects.WebApplication>("webapplication")
+builder.AddDotnetProject("webapplication", "../WebApplication/WebApplication.csproj")
     .AddNpmRestore();
 
 await builder.Build().RunAsync();
